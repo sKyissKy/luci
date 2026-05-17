@@ -350,7 +350,7 @@ define LuciTranslation
 		> $$(1)/etc/uci-defaults/luci-i18n-$(LUCI_BASENAME)-$(1)
 	$$(INSTALL_DIR) $$(1)$(LUCI_LIBRARYDIR)/i18n
 	$(foreach po,$(wildcard ${CURDIR}/po/$(call LuciPoDir,$(2))/*.po), \
-		po2lmo $(po) \
+		$(STAGING_DIR_HOSTPKG)/bin/po2lmo $(po) \
 			$$(1)$(LUCI_LIBRARYDIR)/i18n/$(basename $(notdir $(po))).$(1).lmo;)
   endef
 
